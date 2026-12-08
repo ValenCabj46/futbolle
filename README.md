@@ -1,0 +1,25 @@
+# Futbolle
+
+Juego web para adivinar un jugador de fútbol secreto en 8 intentos, a partir de pistas visuales sobre sus atributos.
+
+Proyecto final individual de la materia **Desarrollo y Arquitecturas Web** (UAI, 2026).
+
+## Estado
+
+En desarrollo.
+
+## Tecnologías
+
+- HTML5
+- CSS3 (Flexbox)
+- JavaScript (ES5)
+
+## Estructura del proyecto
+
+```
+futbolle/
+├── css/
+│   └── reset.css
+├── .gitignore
+└── README.md
+```
