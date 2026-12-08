@@ -19,6 +19,7 @@ En desarrollo.
 ```
 futbolle/
 ├── css/
+│   ├── estilos.css
 │   └── reset.css
 ├── .gitignore
 ├── index.html
