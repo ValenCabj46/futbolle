@@ -21,6 +21,8 @@ futbolle/
 ├── css/
 │   ├── estilos.css
 │   └── reset.css
+├── js/
+│   └── api.js
 ├── .gitignore
 ├── index.html
 └── README.md
