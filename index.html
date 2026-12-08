@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Futbolle: adiviná el jugador de fútbol secreto en 8 intentos.">
+    <title>Futbolle</title>
+    <link rel="stylesheet" href="css/reset.css">
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1 class="logo">Futbolle</h1>
+      <nav class="navegacion">
+        <a class="enlace-navegacion" href="index.html">Juego</a>
+        <a class="enlace-navegacion" href="https://github.com/ValenCabj46/futbolle" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+    <main class="contenido">
+      <section id="seccion-inicio" class="seccion-inicio">
+        <h2 class="titulo-seccion">Adiviná el jugador secreto</h2>
+        <p class="texto-instrucciones">Tenés 8 intentos. Por cada intento vas a ver pistas sobre la nacionalidad, el club, la posición, la edad, el overall y la altura del jugador.</p>
+        <form id="formulario-inicio" class="formulario-inicio">
+          <label class="etiqueta" for="input-nombre-usuario">Tu nombre</label>
+          <input id="input-nombre-usuario" class="campo-texto" type="text" autocomplete="off">
+          <p id="error-nombre-usuario" class="texto-error oculto">El nombre debe tener al menos 3 letras.</p>
+          <button class="boton boton-principal" type="submit">Comenzar partida</button>
+        </form>
+      </section>
+      <section id="seccion-juego" class="seccion-juego oculto">
+        <div class="panel-informacion">
+          <p class="dato-partida">Jugador: <span id="texto-nombre-usuario" class="valor-dato"></span></p>
+          <p class="dato-partida">Intentos restantes: <span id="texto-intentos-restantes" class="valor-dato">8</span></p>
+          <p class="dato-partida">Tiempo: <span id="texto-tiempo" class="valor-dato">00:00</span></p>
+          <button id="boton-reiniciar" class="boton boton-secundario" type="button">Reiniciar partida</button>
+        </div>
+        <p id="texto-cargando" class="texto-cargando oculto">Buscando jugador secreto...</p>
+        <form id="formulario-intento" class="formulario-intento">
+          <label class="etiqueta" for="input-busqueda">Buscá un jugador</label>
+          <div class="buscador">
+            <input id="input-busqueda" class="campo-texto" type="text" autocomplete="off" placeholder="Ej: Messi">
+            <ul id="lista-sugerencias" class="lista-sugerencias oculto"></ul>
+          </div>
+          <button id="boton-adivinar" class="boton boton-principal" type="submit">Adivinar</button>
+        </form>
+        <div class="tablero">
+          <div class="fila-encabezado">
+            <p class="celda-encabezado">Jugador</p>
+            <p class="celda-encabezado">Nacionalidad</p>
+            <p class="celda-encabezado">Club</p>
+            <p class="celda-encabezado">Posición</p>
+            <p class="celda-encabezado">Edad</p>
+            <p class="celda-encabezado">Overall</p>
+            <p class="celda-encabezado">Altura</p>
+          </div>
+          <div id="tablero-intentos" class="tablero-intentos"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="pie">
+      <p class="texto-pie">Proyecto final - Desarrollo y Arquitecturas Web - UAI 2026</p>
+    </footer>
+    <div id="modal" class="modal oculto">
+      <div class="modal-contenido">
+        <h2 id="modal-titulo" class="modal-titulo"></h2>
+        <p id="modal-mensaje" class="modal-mensaje"></p>
+        <button id="modal-boton-cerrar" class="boton boton-principal" type="button">Aceptar</button>
+      </div>
+    </div>
+  </body>
+</html>
