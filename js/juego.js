@@ -32,7 +32,7 @@ var validarNombreUsuario = function (nombre) {
   var letras = nombre.match(/[a-záéíóúüñ]/gi);
   return letras !== null && letras.length >= letrasMinimasNombre;
 };
-// Traduce el pie habil del jugador al español
+// Traduce el pie habil del jugador del ingles al idioma del juego
 var traducirPie = function (pie) {
   if (pie === 'Left') {
     return 'Izquierdo';
