@@ -22,7 +22,10 @@ futbolle/
 │   ├── estilos.css
 │   └── reset.css
 ├── js/
-│   └── api.js
+│   ├── api.js
+│   ├── eventos.js
+│   ├── interfaz.js
+│   └── juego.js
 ├── .gitignore
 ├── index.html
 └── README.md
