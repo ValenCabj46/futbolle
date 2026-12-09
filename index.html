@@ -34,6 +34,7 @@
           <p class="dato-partida">Jugador: <span id="texto-nombre-usuario" class="valor-dato"></span></p>
           <p class="dato-partida">Intentos restantes: <span id="texto-intentos-restantes" class="valor-dato">8</span></p>
           <p class="dato-partida">Tiempo: <span id="texto-tiempo" class="valor-dato">00:00</span></p>
+          <button id="boton-sonido" class="boton boton-secundario" type="button">Sonido: activado</button>
           <button id="boton-reiniciar" class="boton boton-secundario" type="button">Reiniciar partida</button>
         </div>
         <p id="texto-cargando" class="texto-cargando oculto">Buscando jugador secreto...</p>
@@ -71,9 +72,14 @@
         <button id="modal-boton-cerrar" class="boton boton-principal" type="button">Aceptar</button>
       </div>
     </div>
+    <audio id="sonido-acierto" src="sonidos/acierto.wav" preload="auto"></audio>
+    <audio id="sonido-fallo" src="sonidos/fallo.wav" preload="auto"></audio>
+    <audio id="sonido-victoria" src="sonidos/victoria.wav" preload="auto"></audio>
+    <audio id="sonido-derrota" src="sonidos/derrota.wav" preload="auto"></audio>
     <script src="js/tema.js"></script>
     <script src="js/api.js"></script>
     <script src="js/interfaz.js"></script>
+    <script src="js/sonido.js"></script>
     <script src="js/juego.js"></script>
     <script src="js/eventos.js"></script>
   </body>

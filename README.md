@@ -29,7 +29,13 @@ futbolle/
 │   ├── eventos.js
 │   ├── interfaz.js
 │   ├── juego.js
+│   ├── sonido.js
 │   └── tema.js
+├── sonidos/
+│   ├── acierto.wav
+│   ├── derrota.wav
+│   ├── fallo.wav
+│   └── victoria.wav
 ├── .gitignore
 ├── contacto.html
 ├── index.html

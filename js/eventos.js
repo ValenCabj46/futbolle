@@ -23,6 +23,10 @@ var manejarEnvioInicio = function (evento) {
 var manejarClickReiniciar = function () {
   iniciarPartida();
 };
+// Activa o desactiva los sonidos al presionar el boton de sonido
+var manejarClickSonido = function () {
+  alternarSonido();
+};
 // Cierra el modal al presionar su boton
 var manejarClickCerrarModal = function () {
   cerrarModal();
@@ -69,6 +73,7 @@ var manejarEnvioIntento = function (evento) {
 var inicializarEventos = function () {
   formularioInicio.addEventListener('submit', manejarEnvioInicio);
   botonReiniciar.addEventListener('click', manejarClickReiniciar);
+  botonSonido.addEventListener('click', manejarClickSonido);
   modalBotonCerrar.addEventListener('click', manejarClickCerrarModal);
   modalImagen.addEventListener('error', usarImagenPorDefecto);
   inputBusqueda.addEventListener('input', manejarInputBusqueda);

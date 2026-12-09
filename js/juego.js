@@ -147,15 +147,28 @@ var terminarPartida = function (gano) {
   if (gano) {
     mensaje = nombreUsuario + ', adivinaste a ' + jugadorSecreto.name + ' en ' + describirIntentos(intentosRealizados.length) + ' y ' + formatearTiempo(segundosTranscurridos) + ' de juego.';
     mostrarModal('¡Ganaste!', mensaje, jugadorSecreto.photo);
+    reproducirSonido('victoria');
   } else {
     mensaje = 'Se terminaron los intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').';
     mostrarModal('Perdiste', mensaje, jugadorSecreto.photo);
+    reproducirSonido('derrota');
   }
+};
+// Indica si al menos un atributo del intento coincide con el jugador secreto
+var tieneAciertos = function (celdas) {
+  var i;
+  for (i = 0; i < celdas.length; i++) {
+    if (celdas[i].estado === 'correcto') {
+      return true;
+    }
+  }
+  return false;
 };
 // Valida el intento, lo compara con el jugador secreto y lo agrega al tablero
 var registrarIntento = function () {
   var texto = inputBusqueda.value.trim();
   var jugador;
+  var celdas;
   if (partidaTerminada || jugadorSecreto === null) {
     return;
   }
@@ -177,7 +190,8 @@ var registrarIntento = function () {
     iniciarTemporizador();
   }
   intentosRealizados.push(jugador);
-  agregarFilaIntento(compararJugadores(jugador, jugadorSecreto));
+  celdas = compararJugadores(jugador, jugadorSecreto);
+  agregarFilaIntento(celdas);
   actualizarIntentosRestantes(intentosMaximos - intentosRealizados.length);
   jugadorSeleccionado = null;
   limpiarBuscador();
@@ -185,6 +199,10 @@ var registrarIntento = function () {
     terminarPartida(true);
   } else if (intentosRealizados.length === intentosMaximos) {
     terminarPartida(false);
+  } else if (tieneAciertos(celdas)) {
+    reproducirSonido('acierto');
+  } else {
+    reproducirSonido('fallo');
   }
 };
 // Reinicia el estado de la partida y pide un nuevo jugador secreto
