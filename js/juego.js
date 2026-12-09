@@ -144,6 +144,13 @@ var terminarPartida = function (gano) {
   detenerTemporizador();
   partidaTerminada = true;
   habilitarBuscador(false);
+  guardarPartida({
+    nombre: nombreUsuario,
+    gano: gano,
+    intentos: intentosRealizados.length,
+    fecha: Date.now(),
+    duracion: segundosTranscurridos
+  });
   if (gano) {
     mensaje = nombreUsuario + ', adivinaste a ' + jugadorSecreto.name + ' en ' + describirIntentos(intentosRealizados.length) + ' y ' + formatearTiempo(segundosTranscurridos) + ' de juego.';
     mostrarModal('¡Ganaste!', mensaje, jugadorSecreto.photo);

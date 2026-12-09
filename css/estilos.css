@@ -324,6 +324,55 @@ body {
 .modal-mensaje {
   color: var(--color-texto-suave);
 }
+.modal-contenido-ancho {
+  max-width: 48rem;
+}
+.controles-historial {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.selector {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 0.5rem;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+.contenedor-tabla {
+  width: 100%;
+  max-height: 50vh;
+  overflow: auto;
+}
+.tabla-historial {
+  width: 100%;
+  font-size: 0.875rem;
+}
+.celda-titulo-historial {
+  position: sticky;
+  top: 0;
+  padding: 0.5rem;
+  border-bottom: 2px solid var(--color-primario);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  text-align: center;
+  text-transform: uppercase;
+}
+.celda-historial {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--color-borde);
+  text-align: center;
+}
+.resultado-gano {
+  color: var(--color-acierto);
+  font-weight: 700;
+}
+.resultado-perdio {
+  color: var(--color-error);
+  font-weight: 700;
+}
 .seccion-contacto {
   display: flex;
   flex-direction: column;

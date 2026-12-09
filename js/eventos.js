@@ -3,6 +3,9 @@ var formularioInicio = document.getElementById('formulario-inicio');
 var inputNombreUsuario = document.getElementById('input-nombre-usuario');
 var botonReiniciar = document.getElementById('boton-reiniciar');
 var modalBotonCerrar = document.getElementById('modal-boton-cerrar');
+var botonHistorialInicio = document.getElementById('boton-historial-inicio');
+var botonHistorial = document.getElementById('boton-historial');
+var modalHistorialCerrar = document.getElementById('modal-historial-cerrar');
 var formularioIntento = document.getElementById('formulario-intento');
 var demoraBusqueda = 300;
 var temporizadorBusqueda = null;
@@ -26,6 +29,18 @@ var manejarClickReiniciar = function () {
 // Activa o desactiva los sonidos al presionar el boton de sonido
 var manejarClickSonido = function () {
   alternarSonido();
+};
+// Abre el historial de partidas
+var manejarClickHistorial = function () {
+  abrirModalHistorial();
+};
+// Cierra el historial de partidas
+var manejarClickCerrarHistorial = function () {
+  cerrarModalHistorial();
+};
+// Vuelve a generar el historial con el nuevo orden elegido
+var manejarCambioOrden = function () {
+  mostrarHistorial();
 };
 // Cierra el modal al presionar su boton
 var manejarClickCerrarModal = function () {
@@ -74,6 +89,10 @@ var inicializarEventos = function () {
   formularioInicio.addEventListener('submit', manejarEnvioInicio);
   botonReiniciar.addEventListener('click', manejarClickReiniciar);
   botonSonido.addEventListener('click', manejarClickSonido);
+  botonHistorialInicio.addEventListener('click', manejarClickHistorial);
+  botonHistorial.addEventListener('click', manejarClickHistorial);
+  modalHistorialCerrar.addEventListener('click', manejarClickCerrarHistorial);
+  selectorOrden.addEventListener('change', manejarCambioOrden);
   modalBotonCerrar.addEventListener('click', manejarClickCerrarModal);
   modalImagen.addEventListener('error', usarImagenPorDefecto);
   inputBusqueda.addEventListener('input', manejarInputBusqueda);

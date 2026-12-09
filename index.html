@@ -28,12 +28,14 @@
           <p id="error-nombre-usuario" class="texto-error oculto">El nombre debe tener al menos 3 letras.</p>
           <button class="boton boton-principal" type="submit">Comenzar partida</button>
         </form>
+        <button id="boton-historial-inicio" class="boton boton-secundario" type="button">Ver historial de partidas</button>
       </section>
       <section id="seccion-juego" class="seccion-juego oculto">
         <div class="panel-informacion">
           <p class="dato-partida">Jugador: <span id="texto-nombre-usuario" class="valor-dato"></span></p>
           <p class="dato-partida">Intentos restantes: <span id="texto-intentos-restantes" class="valor-dato">8</span></p>
           <p class="dato-partida">Tiempo: <span id="texto-tiempo" class="valor-dato">00:00</span></p>
+          <button id="boton-historial" class="boton boton-secundario" type="button">Historial</button>
           <button id="boton-sonido" class="boton boton-secundario" type="button">Sonido: activado</button>
           <button id="boton-reiniciar" class="boton boton-secundario" type="button">Reiniciar partida</button>
         </div>
@@ -72,6 +74,34 @@
         <button id="modal-boton-cerrar" class="boton boton-principal" type="button">Aceptar</button>
       </div>
     </div>
+    <div id="modal-historial" class="modal oculto">
+      <div class="modal-contenido modal-contenido-ancho">
+        <h2 class="modal-titulo">Historial de partidas</h2>
+        <div class="controles-historial">
+          <label class="etiqueta" for="selector-orden">Ordenar por</label>
+          <select id="selector-orden" class="selector">
+            <option value="fecha">Fecha (más recientes)</option>
+            <option value="intentos">Cantidad de intentos (menos primero)</option>
+          </select>
+        </div>
+        <p id="texto-historial-vacio" class="modal-mensaje">Todavía no jugaste ninguna partida.</p>
+        <div id="contenedor-tabla-historial" class="contenedor-tabla oculto">
+          <table class="tabla-historial">
+            <thead>
+              <tr>
+                <th class="celda-titulo-historial">Fecha</th>
+                <th class="celda-titulo-historial">Jugador</th>
+                <th class="celda-titulo-historial">Resultado</th>
+                <th class="celda-titulo-historial">Intentos</th>
+                <th class="celda-titulo-historial">Duración</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-historial"></tbody>
+          </table>
+        </div>
+        <button id="modal-historial-cerrar" class="boton boton-principal" type="button">Cerrar</button>
+      </div>
+    </div>
     <audio id="sonido-acierto" src="sonidos/acierto.wav" preload="auto"></audio>
     <audio id="sonido-fallo" src="sonidos/fallo.wav" preload="auto"></audio>
     <audio id="sonido-victoria" src="sonidos/victoria.wav" preload="auto"></audio>
@@ -80,6 +110,7 @@
     <script src="js/api.js"></script>
     <script src="js/interfaz.js"></script>
     <script src="js/sonido.js"></script>
+    <script src="js/historial.js"></script>
     <script src="js/juego.js"></script>
     <script src="js/eventos.js"></script>
   </body>

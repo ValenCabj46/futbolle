@@ -27,6 +27,7 @@ futbolle/
 │   ├── api.js
 │   ├── contacto.js
 │   ├── eventos.js
+│   ├── historial.js
 │   ├── interfaz.js
 │   ├── juego.js
 │   ├── sonido.js
