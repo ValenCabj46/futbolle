@@ -28,7 +28,8 @@ futbolle/
 │   ├── contacto.js
 │   ├── eventos.js
 │   ├── interfaz.js
-│   └── juego.js
+│   ├── juego.js
+│   └── tema.js
 ├── .gitignore
 ├── contacto.html
 ├── index.html

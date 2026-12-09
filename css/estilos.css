@@ -24,6 +24,17 @@ body {
 .oculto {
   display: none !important;
 }
+.modo-oscuro {
+  --color-fondo: #121815;
+  --color-superficie: #1d2621;
+  --color-texto: #e6ede8;
+  --color-texto-suave: #9aa9a0;
+  --color-borde: #33413a;
+  --color-primario: #24894a;
+  --color-primario-oscuro: #14472a;
+  --color-sombra: #00000066;
+  --color-velo: #000000cc;
+}
 .encabezado {
   display: flex;
   flex-direction: row;
@@ -43,11 +54,21 @@ body {
 .navegacion {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 .enlace-navegacion {
   padding: 0.25rem 0;
   border-bottom: 2px solid #ffffff00;
+  font-weight: 600;
+}
+.boton-tema {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-texto-claro);
+  border-radius: 1rem;
+  color: var(--color-texto-claro);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .contenido {
@@ -332,6 +353,9 @@ body {
 .enlace-navegacion:hover {
   border-bottom-color: var(--color-texto-claro);
 }
+.boton-tema:hover {
+  background-color: var(--color-primario-oscuro);
+}
 .campo-texto:focus {
   border-color: var(--color-primario);
 }
@@ -366,6 +390,10 @@ body {
   .encabezado {
     justify-content: center;
     padding: 1rem;
+  }
+  .navegacion {
+    justify-content: center;
+    gap: 1rem;
   }
   .seccion-inicio {
     padding: 1.5rem 1rem;
