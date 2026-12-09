@@ -32,14 +32,51 @@
       </section>
       <section id="seccion-juego" class="seccion-juego oculto">
         <div class="panel-informacion">
-          <p class="dato-partida">Jugador: <span id="texto-nombre-usuario" class="valor-dato"></span></p>
-          <p class="dato-partida">Intentos restantes: <span id="texto-intentos-restantes" class="valor-dato">8</span></p>
-          <p class="dato-partida">Tiempo: <span id="texto-tiempo" class="valor-dato">00:00</span></p>
-          <button id="boton-historial" class="boton boton-secundario" type="button">Historial</button>
-          <button id="boton-sonido" class="boton boton-secundario" type="button">Sonido: activado</button>
-          <button id="boton-reiniciar" class="boton boton-secundario" type="button">Reiniciar partida</button>
+          <div class="grupo-panel">
+            <p class="dato-partida">Jugador: <span id="texto-nombre-usuario" class="valor-dato"></span></p>
+            <p class="dato-partida">Intentos restantes: <span id="texto-intentos-restantes" class="valor-dato">8</span></p>
+            <p class="dato-partida">Tiempo: <span id="texto-tiempo" class="valor-dato">00:00</span></p>
+            <div class="dato-dificultad">
+              <label class="dato-partida" for="selector-dificultad">Dificultad:</label>
+              <select id="selector-dificultad" class="selector">
+                <option value="facil">Fácil</option>
+                <option value="medio">Medio</option>
+                <option value="dificil">Difícil</option>
+              </select>
+            </div>
+          </div>
+          <div class="grupo-panel">
+            <button id="boton-historial" class="boton boton-secundario" type="button">Historial</button>
+            <button id="boton-sonido" class="boton boton-secundario" type="button">Sonido: activado</button>
+            <button id="boton-reiniciar" class="boton boton-secundario" type="button">Reiniciar partida</button>
+          </div>
         </div>
         <p id="texto-cargando" class="texto-cargando oculto">Buscando jugador secreto...</p>
+        <div id="pista-foto" class="pista pista-foto oculto">
+          <img id="imagen-pista" class="imagen-pista desenfoque-8" src="img/jugador-desconocido.svg" alt="Foto desenfocada del jugador secreto">
+          <p class="texto-pista">La foto se aclara con cada intento fallido.</p>
+        </div>
+        <div id="pista-cualidades" class="pista pista-cualidades oculto">
+          <p class="texto-pista">Se revela una cualidad del jugador secreto con cada intento fallido.</p>
+          <ul class="lista-cualidades">
+            <li class="cualidad">
+              <span class="nombre-cualidad">Pie hábil</span>
+              <span class="valor-cualidad">???</span>
+            </li>
+            <li class="cualidad">
+              <span class="nombre-cualidad">Altura</span>
+              <span class="valor-cualidad">???</span>
+            </li>
+            <li class="cualidad">
+              <span class="nombre-cualidad">Edad</span>
+              <span class="valor-cualidad">???</span>
+            </li>
+            <li class="cualidad">
+              <span class="nombre-cualidad">Overall</span>
+              <span class="valor-cualidad">???</span>
+            </li>
+          </ul>
+        </div>
         <form id="formulario-intento" class="formulario-intento">
           <label class="etiqueta" for="input-busqueda">Buscá un jugador</label>
           <div class="buscador">

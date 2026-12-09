@@ -30,6 +30,10 @@ var manejarClickReiniciar = function () {
 var manejarClickSonido = function () {
   alternarSonido();
 };
+// Comienza una nueva partida con la dificultad elegida
+var manejarCambioDificultad = function () {
+  iniciarPartida();
+};
 // Abre el historial de partidas
 var manejarClickHistorial = function () {
   abrirModalHistorial();
@@ -95,6 +99,8 @@ var inicializarEventos = function () {
   selectorOrden.addEventListener('change', manejarCambioOrden);
   modalBotonCerrar.addEventListener('click', manejarClickCerrarModal);
   modalImagen.addEventListener('error', usarImagenPorDefecto);
+  imagenPista.addEventListener('error', usarImagenPorDefecto);
+  selectorDificultad.addEventListener('change', manejarCambioDificultad);
   inputBusqueda.addEventListener('input', manejarInputBusqueda);
   listaSugerencias.addEventListener('click', manejarClickSugerencia);
   document.addEventListener('click', manejarClickDocumento);

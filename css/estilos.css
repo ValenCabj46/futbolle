@@ -149,12 +149,25 @@ body {
   background-color: var(--color-superficie);
   box-shadow: 0 0.25rem 1rem var(--color-sombra);
 }
+.grupo-panel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
 .dato-partida {
   color: var(--color-texto-suave);
 }
 .valor-dato {
   color: var(--color-texto);
   font-weight: 700;
+}
+.dato-dificultad {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
 }
 .boton-secundario {
   border: 2px solid var(--color-primario);
@@ -164,6 +177,84 @@ body {
   color: var(--color-texto-suave);
   font-style: italic;
   text-align: center;
+}
+.pista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-superficie);
+  box-shadow: 0 0.25rem 1rem var(--color-sombra);
+}
+.imagen-pista {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background-color: var(--color-fondo);
+  object-fit: cover;
+  transition: filter 0.4s;
+}
+.texto-pista {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.lista-cualidades {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.cualidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 7rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 0.5rem;
+}
+.nombre-cualidad {
+  color: var(--color-texto-suave);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.valor-cualidad {
+  color: var(--color-texto-suave);
+  font-weight: 700;
+}
+.valor-revelado {
+  color: var(--color-primario);
+}
+.desenfoque-8 {
+  filter: blur(24px);
+}
+.desenfoque-7 {
+  filter: blur(20px);
+}
+.desenfoque-6 {
+  filter: blur(16px);
+}
+.desenfoque-5 {
+  filter: blur(12px);
+}
+.desenfoque-4 {
+  filter: blur(9px);
+}
+.desenfoque-3 {
+  filter: blur(6px);
+}
+.desenfoque-2 {
+  filter: blur(4px);
+}
+.desenfoque-1 {
+  filter: blur(2px);
+}
+.desenfoque-0 {
+  filter: none;
 }
 .formulario-intento {
   display: flex;
@@ -272,6 +363,9 @@ body {
 .celda-mayor,
 .celda-menor {
   background-color: var(--color-pista);
+}
+.celda-sin-pista {
+  background-color: var(--color-texto-suave);
 }
 .flecha {
   font-size: 1.25rem;
@@ -454,6 +548,14 @@ body {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
+  }
+  .grupo-panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .dato-dificultad {
+    justify-content: center;
   }
   .formulario-intento {
     flex-direction: column;

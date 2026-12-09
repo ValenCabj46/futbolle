@@ -16,6 +16,11 @@ var modalTitulo = document.getElementById('modal-titulo');
 var modalMensaje = document.getElementById('modal-mensaje');
 var modalImagen = document.getElementById('modal-imagen');
 var imagenPorDefecto = 'img/jugador-desconocido.svg';
+var selectorDificultad = document.getElementById('selector-dificultad');
+var pistaFoto = document.getElementById('pista-foto');
+var imagenPista = document.getElementById('imagen-pista');
+var pistaCualidades = document.getElementById('pista-cualidades');
+var valoresCualidades = document.getElementsByClassName('valor-cualidad');
 // Muestra u oculta un elemento agregando o quitando la clase oculto
 var cambiarVisibilidad = function (elemento, visible) {
   if (visible) {
@@ -36,10 +41,11 @@ var mostrarModal = function (titulo, mensaje, imagen) {
   }
   cambiarVisibilidad(modal, true);
 };
-// Reemplaza la foto del modal por la imagen por defecto si no se pudo cargar
-var usarImagenPorDefecto = function () {
-  if (modalImagen.getAttribute('src') !== imagenPorDefecto) {
-    modalImagen.src = imagenPorDefecto;
+// Reemplaza una foto por la imagen por defecto si no se pudo cargar
+var usarImagenPorDefecto = function (evento) {
+  var imagen = evento.target;
+  if (imagen.getAttribute('src') !== imagenPorDefecto) {
+    imagen.src = imagenPorDefecto;
   }
 };
 // Oculta el modal
@@ -155,4 +161,28 @@ var agregarFilaIntento = function (celdas) {
 // Borra todas las filas del tablero
 var limpiarTablero = function () {
   tableroIntentos.textContent = '';
+};
+// Muestra u oculta las pistas de foto y de cualidades segun la dificultad
+var mostrarPistasDificultad = function (dificultad) {
+  cambiarVisibilidad(pistaFoto, dificultad === 'facil');
+  cambiarVisibilidad(pistaCualidades, dificultad === 'medio');
+};
+// Carga la foto que se usa como pista
+var cargarImagenPista = function (url) {
+  imagenPista.src = url;
+};
+// Aplica a la foto de pista el nivel de desenfoque indicado
+var cambiarDesenfoque = function (nivel) {
+  imagenPista.className = 'imagen-pista desenfoque-' + nivel;
+};
+// Muestra el valor de una cualidad o la oculta con signos de pregunta
+var mostrarCualidad = function (indice, texto, revelada) {
+  var elemento = valoresCualidades[indice];
+  if (revelada) {
+    elemento.textContent = texto;
+    elemento.classList.add('valor-revelado');
+  } else {
+    elemento.textContent = '???';
+    elemento.classList.remove('valor-revelado');
+  }
 };

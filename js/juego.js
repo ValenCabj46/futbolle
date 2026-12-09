@@ -2,6 +2,9 @@
 var intentosMaximos = 8;
 var letrasMinimasNombre = 3;
 var caracteresMinimosBusqueda = 2;
+var desenfoqueMaximo = 8;
+var intentosParaCualidades = [1, 3, 5, 7];
+var dificultad = 'facil';
 var nombreUsuario = '';
 var jugadorSecreto = null;
 var intentosRealizados = [];
@@ -17,9 +20,50 @@ var validarNombreUsuario = function (nombre) {
   var letras = nombre.match(/[a-záéíóúüñ]/gi);
   return letras !== null && letras.length >= letrasMinimasNombre;
 };
+// Traduce el pie habil del jugador al español
+var traducirPie = function (pie) {
+  if (pie === 'Left') {
+    return 'Izquierdo';
+  }
+  return 'Derecho';
+};
+// Devuelve los textos de las cualidades que se revelan en dificultad media
+var obtenerTextosCualidades = function (jugador) {
+  return [
+    traducirPie(jugador.preferredFoot),
+    jugador.heightCm + ' cm',
+    jugador.age + ' años',
+    String(jugador.overall)
+  ];
+};
+// Actualiza la foto desenfocada y las cualidades segun los intentos fallidos
+var actualizarPistas = function (revelarTodo) {
+  var fallos = intentosRealizados.length;
+  var nivelDesenfoque = Math.max(desenfoqueMaximo - fallos, 0);
+  var textos;
+  var i;
+  mostrarPistasDificultad(dificultad);
+  if (jugadorSecreto === null) {
+    cambiarDesenfoque(desenfoqueMaximo);
+    for (i = 0; i < intentosParaCualidades.length; i++) {
+      mostrarCualidad(i, '', false);
+    }
+    return;
+  }
+  if (revelarTodo) {
+    nivelDesenfoque = 0;
+  }
+  cambiarDesenfoque(nivelDesenfoque);
+  textos = obtenerTextosCualidades(jugadorSecreto);
+  for (i = 0; i < intentosParaCualidades.length; i++) {
+    mostrarCualidad(i, textos[i], revelarTodo || fallos >= intentosParaCualidades[i]);
+  }
+};
 // Guarda el jugador secreto recibido y habilita el buscador
 var guardarJugadorSecreto = function (jugador) {
   jugadorSecreto = jugador;
+  cargarImagenPista(jugador.photo);
+  actualizarPistas(false);
   mostrarCargando(false);
   habilitarBuscador(true);
 };
@@ -76,6 +120,16 @@ var crearCeldaNumero = function (valorIntento, valorSecreto, unidad) {
   }
   return celda;
 };
+// Compara el club salvo en dificultad dificil, donde no se da esa pista
+var crearCeldaClub = function (valorIntento, valorSecreto) {
+  if (dificultad === 'dificil') {
+    return {
+      texto: '?',
+      estado: 'sin-pista'
+    };
+  }
+  return crearCeldaTexto(valorIntento, valorSecreto);
+};
 // Compara todos los atributos del jugador intentado contra el jugador secreto
 var compararJugadores = function (intento, secreto) {
   return [
@@ -84,7 +138,7 @@ var compararJugadores = function (intento, secreto) {
       estado: 'nombre'
     },
     crearCeldaTexto(intento.nationality, secreto.nationality),
-    crearCeldaTexto(intento.club, secreto.club),
+    crearCeldaClub(intento.club, secreto.club),
     crearCeldaTexto(intento.position, secreto.position),
     crearCeldaNumero(intento.age, secreto.age, ''),
     crearCeldaNumero(intento.overall, secreto.overall, ''),
@@ -144,6 +198,7 @@ var terminarPartida = function (gano) {
   detenerTemporizador();
   partidaTerminada = true;
   habilitarBuscador(false);
+  actualizarPistas(true);
   guardarPartida({
     nombre: nombreUsuario,
     gano: gano,
@@ -207,8 +262,10 @@ var registrarIntento = function () {
   } else if (intentosRealizados.length === intentosMaximos) {
     terminarPartida(false);
   } else if (tieneAciertos(celdas)) {
+    actualizarPistas(false);
     reproducirSonido('acierto');
   } else {
+    actualizarPistas(false);
     reproducirSonido('fallo');
   }
 };
@@ -217,6 +274,7 @@ var iniciarPartida = function () {
   detenerTemporizador();
   segundosTranscurridos = 0;
   mostrarTiempo(0);
+  dificultad = selectorDificultad.value;
   jugadorSecreto = null;
   intentosRealizados = [];
   partidaTerminada = false;
@@ -225,6 +283,8 @@ var iniciarPartida = function () {
   limpiarBuscador();
   limpiarTablero();
   mostrarErrorIntento('');
+  cargarImagenPista(imagenPorDefecto);
+  actualizarPistas(false);
   actualizarIntentosRestantes(intentosMaximos);
   habilitarBuscador(false);
   mostrarCargando(true);
