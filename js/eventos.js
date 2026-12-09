@@ -3,6 +3,9 @@ var formularioInicio = document.getElementById('formulario-inicio');
 var inputNombreUsuario = document.getElementById('input-nombre-usuario');
 var botonReiniciar = document.getElementById('boton-reiniciar');
 var modalBotonCerrar = document.getElementById('modal-boton-cerrar');
+var formularioIntento = document.getElementById('formulario-intento');
+var demoraBusqueda = 300;
+var temporizadorBusqueda = null;
 // Valida el nombre ingresado y comienza la partida
 var manejarEnvioInicio = function (evento) {
   var nombre = inputNombreUsuario.value.trim();
@@ -24,10 +27,48 @@ var manejarClickReiniciar = function () {
 var manejarClickCerrarModal = function () {
   cerrarModal();
 };
+// Ejecuta la busqueda con el texto actual del buscador
+var ejecutarBusqueda = function () {
+  buscarSugerencias(inputBusqueda.value.trim());
+};
+// Espera a que el usuario deje de escribir para buscar sugerencias
+var manejarInputBusqueda = function () {
+  var texto = inputBusqueda.value.trim();
+  jugadorSeleccionado = null;
+  clearTimeout(temporizadorBusqueda);
+  if (texto.length < caracteresMinimosBusqueda) {
+    ocultarListaSugerencias();
+    return;
+  }
+  temporizadorBusqueda = setTimeout(ejecutarBusqueda, demoraBusqueda);
+};
+// Selecciona el jugador sugerido sobre el que se hizo click
+var manejarClickSugerencia = function (evento) {
+  var elemento = evento.target.closest('.sugerencia');
+  if (elemento === null) {
+    return;
+  }
+  seleccionarSugerencia(Number(elemento.getAttribute('data-indice')));
+  inputBusqueda.focus();
+};
+// Oculta las sugerencias al hacer click fuera del buscador
+var manejarClickDocumento = function (evento) {
+  if (evento.target.closest('.buscador') === null) {
+    ocultarListaSugerencias();
+  }
+};
+// Evita que el formulario del intento recargue la pagina
+var manejarEnvioIntento = function (evento) {
+  evento.preventDefault();
+};
 // Asigna los manejadores de eventos a los elementos de la pagina
 var inicializarEventos = function () {
   formularioInicio.addEventListener('submit', manejarEnvioInicio);
   botonReiniciar.addEventListener('click', manejarClickReiniciar);
   modalBotonCerrar.addEventListener('click', manejarClickCerrarModal);
+  inputBusqueda.addEventListener('input', manejarInputBusqueda);
+  listaSugerencias.addEventListener('click', manejarClickSugerencia);
+  document.addEventListener('click', manejarClickDocumento);
+  formularioIntento.addEventListener('submit', manejarEnvioIntento);
 };
 document.addEventListener('DOMContentLoaded', inicializarEventos);

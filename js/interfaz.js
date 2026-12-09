@@ -7,6 +7,7 @@ var textoIntentosRestantes = document.getElementById('texto-intentos-restantes')
 var textoCargando = document.getElementById('texto-cargando');
 var inputBusqueda = document.getElementById('input-busqueda');
 var botonAdivinar = document.getElementById('boton-adivinar');
+var listaSugerencias = document.getElementById('lista-sugerencias');
 var modal = document.getElementById('modal');
 var modalTitulo = document.getElementById('modal-titulo');
 var modalMensaje = document.getElementById('modal-mensaje');
@@ -50,4 +51,45 @@ var mostrarCargando = function (visible) {
 var habilitarBuscador = function (habilitado) {
   inputBusqueda.disabled = !habilitado;
   botonAdivinar.disabled = !habilitado;
+};
+// Crea el elemento de la lista que representa a un jugador sugerido
+var crearElementoSugerencia = function (jugador, indice) {
+  var elemento = document.createElement('li');
+  var nombre = document.createElement('p');
+  var detalle = document.createElement('p');
+  elemento.className = 'sugerencia';
+  elemento.setAttribute('data-indice', indice);
+  nombre.className = 'sugerencia-nombre';
+  nombre.textContent = jugador.name;
+  detalle.className = 'sugerencia-detalle';
+  detalle.textContent = jugador.club + ' - ' + jugador.nationality;
+  elemento.appendChild(nombre);
+  elemento.appendChild(detalle);
+  return elemento;
+};
+// Genera la lista de sugerencias del autocompletado
+var mostrarListaSugerencias = function (jugadores) {
+  var i;
+  var elementoVacio;
+  listaSugerencias.textContent = '';
+  if (jugadores.length === 0) {
+    elementoVacio = document.createElement('li');
+    elementoVacio.className = 'sugerencia-vacia';
+    elementoVacio.textContent = 'No se encontraron jugadores';
+    listaSugerencias.appendChild(elementoVacio);
+  }
+  for (i = 0; i < jugadores.length; i++) {
+    listaSugerencias.appendChild(crearElementoSugerencia(jugadores[i], i));
+  }
+  cambiarVisibilidad(listaSugerencias, true);
+};
+// Vacia y oculta la lista de sugerencias
+var ocultarListaSugerencias = function () {
+  listaSugerencias.textContent = '';
+  cambiarVisibilidad(listaSugerencias, false);
+};
+// Borra el texto del buscador y oculta las sugerencias
+var limpiarBuscador = function () {
+  inputBusqueda.value = '';
+  ocultarListaSugerencias();
 };

@@ -168,6 +168,25 @@ body {
   box-shadow: 0 0.25rem 1rem var(--color-sombra);
   overflow-y: auto;
 }
+.sugerencia {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+  cursor: pointer;
+}
+.sugerencia-nombre {
+  font-weight: 600;
+}
+.sugerencia-detalle {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+.sugerencia-vacia {
+  padding: 0.75rem 1rem;
+  color: var(--color-texto-suave);
+  font-style: italic;
+}
 .tablero {
   display: flex;
   flex-direction: column;
@@ -246,10 +265,21 @@ body {
 .campo-texto:focus {
   border-color: var(--color-primario);
 }
+.campo-texto:disabled {
+  background-color: var(--color-fondo);
+  cursor: not-allowed;
+}
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .boton-principal:hover {
   background-color: var(--color-primario-oscuro);
 }
 .boton-secundario:hover {
+  background-color: var(--color-fondo);
+}
+.sugerencia:hover {
   background-color: var(--color-fondo);
 }
 @media (max-width: 600px) {
