@@ -293,6 +293,13 @@ body {
 .modal-titulo {
   font-size: 1.5rem;
 }
+.modal-imagen {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  background-color: var(--color-fondo);
+  object-fit: cover;
+}
 .modal-mensaje {
   color: var(--color-texto-suave);
 }

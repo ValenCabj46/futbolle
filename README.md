@@ -21,6 +21,8 @@ futbolle/
 ├── css/
 │   ├── estilos.css
 │   └── reset.css
+├── img/
+│   └── jugador-desconocido.svg
 ├── js/
 │   ├── api.js
 │   ├── eventos.js

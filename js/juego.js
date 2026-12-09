@@ -9,6 +9,9 @@ var partidaTerminada = false;
 var textoBuscado = '';
 var sugerenciasActuales = [];
 var jugadorSeleccionado = null;
+var temporizadorPartida = null;
+var tiempoInicio = 0;
+var segundosTranscurridos = 0;
 // Verifica que el nombre tenga como minimo la cantidad de letras requerida
 var validarNombreUsuario = function (nombre) {
   var letras = nombre.match(/[a-záéíóúüñ]/gi);
@@ -112,6 +115,43 @@ var fueIntentado = function (jugador) {
   }
   return false;
 };
+// Calcula los segundos transcurridos desde el primer intento y los muestra
+var actualizarTemporizador = function () {
+  segundosTranscurridos = Math.floor((Date.now() - tiempoInicio) / 1000);
+  mostrarTiempo(segundosTranscurridos);
+};
+// Comienza a contar el tiempo de la partida
+var iniciarTemporizador = function () {
+  tiempoInicio = Date.now();
+  temporizadorPartida = setInterval(actualizarTemporizador, 1000);
+};
+// Detiene el conteo del tiempo de la partida
+var detenerTemporizador = function () {
+  clearInterval(temporizadorPartida);
+  temporizadorPartida = null;
+};
+// Devuelve la cantidad de intentos con la palabra en singular o plural
+var describirIntentos = function (cantidad) {
+  if (cantidad === 1) {
+    return '1 intento';
+  }
+  return cantidad + ' intentos';
+};
+// Finaliza la partida y muestra el mensaje de victoria o de derrota
+var terminarPartida = function (gano) {
+  var mensaje;
+  actualizarTemporizador();
+  detenerTemporizador();
+  partidaTerminada = true;
+  habilitarBuscador(false);
+  if (gano) {
+    mensaje = nombreUsuario + ', adivinaste a ' + jugadorSecreto.name + ' en ' + describirIntentos(intentosRealizados.length) + ' y ' + formatearTiempo(segundosTranscurridos) + ' de juego.';
+    mostrarModal('¡Ganaste!', mensaje, jugadorSecreto.photo);
+  } else {
+    mensaje = 'Se terminaron los intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').';
+    mostrarModal('Perdiste', mensaje, jugadorSecreto.photo);
+  }
+};
 // Valida el intento, lo compara con el jugador secreto y lo agrega al tablero
 var registrarIntento = function () {
   var texto = inputBusqueda.value.trim();
@@ -133,14 +173,25 @@ var registrarIntento = function () {
     return;
   }
   mostrarErrorIntento('');
+  if (intentosRealizados.length === 0) {
+    iniciarTemporizador();
+  }
   intentosRealizados.push(jugador);
   agregarFilaIntento(compararJugadores(jugador, jugadorSecreto));
   actualizarIntentosRestantes(intentosMaximos - intentosRealizados.length);
   jugadorSeleccionado = null;
   limpiarBuscador();
+  if (jugador.id === jugadorSecreto.id) {
+    terminarPartida(true);
+  } else if (intentosRealizados.length === intentosMaximos) {
+    terminarPartida(false);
+  }
 };
 // Reinicia el estado de la partida y pide un nuevo jugador secreto
 var iniciarPartida = function () {
+  detenerTemporizador();
+  segundosTranscurridos = 0;
+  mostrarTiempo(0);
   jugadorSecreto = null;
   intentosRealizados = [];
   partidaTerminada = false;

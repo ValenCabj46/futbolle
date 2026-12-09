@@ -70,6 +70,7 @@ var inicializarEventos = function () {
   formularioInicio.addEventListener('submit', manejarEnvioInicio);
   botonReiniciar.addEventListener('click', manejarClickReiniciar);
   modalBotonCerrar.addEventListener('click', manejarClickCerrarModal);
+  modalImagen.addEventListener('error', usarImagenPorDefecto);
   inputBusqueda.addEventListener('input', manejarInputBusqueda);
   listaSugerencias.addEventListener('click', manejarClickSugerencia);
   document.addEventListener('click', manejarClickDocumento);

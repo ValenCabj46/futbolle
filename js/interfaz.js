@@ -4,6 +4,7 @@ var seccionJuego = document.getElementById('seccion-juego');
 var errorNombreUsuario = document.getElementById('error-nombre-usuario');
 var textoNombreUsuario = document.getElementById('texto-nombre-usuario');
 var textoIntentosRestantes = document.getElementById('texto-intentos-restantes');
+var textoTiempo = document.getElementById('texto-tiempo');
 var textoCargando = document.getElementById('texto-cargando');
 var inputBusqueda = document.getElementById('input-busqueda');
 var botonAdivinar = document.getElementById('boton-adivinar');
@@ -13,6 +14,8 @@ var tableroIntentos = document.getElementById('tablero-intentos');
 var modal = document.getElementById('modal');
 var modalTitulo = document.getElementById('modal-titulo');
 var modalMensaje = document.getElementById('modal-mensaje');
+var modalImagen = document.getElementById('modal-imagen');
+var imagenPorDefecto = 'img/jugador-desconocido.svg';
 // Muestra u oculta un elemento agregando o quitando la clase oculto
 var cambiarVisibilidad = function (elemento, visible) {
   if (visible) {
@@ -21,11 +24,23 @@ var cambiarVisibilidad = function (elemento, visible) {
     elemento.classList.add('oculto');
   }
 };
-// Muestra el modal con el titulo y el mensaje indicados
-var mostrarModal = function (titulo, mensaje) {
+// Muestra el modal con el titulo, el mensaje y opcionalmente una imagen
+var mostrarModal = function (titulo, mensaje, imagen) {
   modalTitulo.textContent = titulo;
   modalMensaje.textContent = mensaje;
+  if (imagen) {
+    modalImagen.src = imagen;
+    cambiarVisibilidad(modalImagen, true);
+  } else {
+    cambiarVisibilidad(modalImagen, false);
+  }
   cambiarVisibilidad(modal, true);
+};
+// Reemplaza la foto del modal por la imagen por defecto si no se pudo cargar
+var usarImagenPorDefecto = function () {
+  if (modalImagen.getAttribute('src') !== imagenPorDefecto) {
+    modalImagen.src = imagenPorDefecto;
+  }
 };
 // Oculta el modal
 var cerrarModal = function () {
@@ -44,6 +59,16 @@ var mostrarPantallaJuego = function (nombreUsuario) {
 // Actualiza el contador de intentos restantes
 var actualizarIntentosRestantes = function (cantidad) {
   textoIntentosRestantes.textContent = cantidad;
+};
+// Convierte una cantidad de segundos al formato mm:ss
+var formatearTiempo = function (segundos) {
+  var minutos = Math.floor(segundos / 60);
+  var resto = segundos % 60;
+  return ('0' + minutos).slice(-2) + ':' + ('0' + resto).slice(-2);
+};
+// Muestra el tiempo transcurrido de la partida
+var mostrarTiempo = function (segundos) {
+  textoTiempo.textContent = formatearTiempo(segundos);
 };
 // Muestra u oculta el texto de carga del jugador secreto
 var mostrarCargando = function (visible) {
