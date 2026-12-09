@@ -29,7 +29,10 @@ var manejarClickCerrarModal = function () {
 };
 // Ejecuta la busqueda con el texto actual del buscador
 var ejecutarBusqueda = function () {
-  buscarSugerencias(inputBusqueda.value.trim());
+  var texto = inputBusqueda.value.trim();
+  if (texto.length >= caracteresMinimosBusqueda) {
+    buscarSugerencias(texto);
+  }
 };
 // Espera a que el usuario deje de escribir para buscar sugerencias
 var manejarInputBusqueda = function () {
@@ -57,9 +60,10 @@ var manejarClickDocumento = function (evento) {
     ocultarListaSugerencias();
   }
 };
-// Evita que el formulario del intento recargue la pagina
+// Registra el intento sin recargar la pagina
 var manejarEnvioIntento = function (evento) {
   evento.preventDefault();
+  registrarIntento();
 };
 // Asigna los manejadores de eventos a los elementos de la pagina
 var inicializarEventos = function () {

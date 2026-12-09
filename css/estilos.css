@@ -8,6 +8,7 @@
   --color-primario-oscuro: #165c2d;
   --color-acierto: #2e9e4f;
   --color-error: #c8333b;
+  --color-pista: #d48806;
   --color-texto-claro: #ffffff;
   --color-sombra: #0000001f;
   --color-velo: #000000b3;
@@ -216,6 +217,45 @@ body {
   gap: 0.5rem;
   min-width: 48rem;
 }
+.fila-intento {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  animation: aparecer 0.4s ease-out;
+}
+.celda {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 4rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--color-texto-claro);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+.celda-nombre {
+  border: 2px solid var(--color-borde);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+.celda-correcto {
+  background-color: var(--color-acierto);
+}
+.celda-incorrecto {
+  background-color: var(--color-error);
+}
+.celda-mayor,
+.celda-menor {
+  background-color: var(--color-pista);
+}
+.flecha {
+  font-size: 1.25rem;
+  line-height: 1;
+}
 .pie {
   display: flex;
   justify-content: center;
@@ -259,6 +299,9 @@ body {
 .formulario-intento .etiqueta {
   width: 100%;
 }
+.formulario-intento .texto-error {
+  width: 100%;
+}
 .enlace-navegacion:hover {
   border-bottom-color: var(--color-texto-claro);
 }
@@ -281,6 +324,16 @@ body {
 }
 .sugerencia:hover {
   background-color: var(--color-fondo);
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (max-width: 600px) {
   .encabezado {

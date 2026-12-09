@@ -8,6 +8,8 @@ var textoCargando = document.getElementById('texto-cargando');
 var inputBusqueda = document.getElementById('input-busqueda');
 var botonAdivinar = document.getElementById('boton-adivinar');
 var listaSugerencias = document.getElementById('lista-sugerencias');
+var errorIntento = document.getElementById('error-intento');
+var tableroIntentos = document.getElementById('tablero-intentos');
 var modal = document.getElementById('modal');
 var modalTitulo = document.getElementById('modal-titulo');
 var modalMensaje = document.getElementById('modal-mensaje');
@@ -92,4 +94,40 @@ var ocultarListaSugerencias = function () {
 var limpiarBuscador = function () {
   inputBusqueda.value = '';
   ocultarListaSugerencias();
+};
+// Muestra el mensaje de error del intento o lo oculta si el mensaje esta vacio
+var mostrarErrorIntento = function (mensaje) {
+  errorIntento.textContent = mensaje;
+  cambiarVisibilidad(errorIntento, mensaje !== '');
+};
+// Crea una celda del tablero con su color y su flecha segun el resultado
+var crearCelda = function (celda) {
+  var elemento = document.createElement('p');
+  var flecha;
+  elemento.className = 'celda celda-' + celda.estado;
+  elemento.textContent = celda.texto;
+  if (celda.estado === 'mayor' || celda.estado === 'menor') {
+    flecha = document.createElement('span');
+    flecha.className = 'flecha';
+    flecha.textContent = '▼';
+    if (celda.estado === 'mayor') {
+      flecha.textContent = '▲';
+    }
+    elemento.appendChild(flecha);
+  }
+  return elemento;
+};
+// Agrega al tablero una fila con el resultado de un intento
+var agregarFilaIntento = function (celdas) {
+  var fila = document.createElement('div');
+  var i;
+  fila.className = 'fila-intento';
+  for (i = 0; i < celdas.length; i++) {
+    fila.appendChild(crearCelda(celdas[i]));
+  }
+  tableroIntentos.appendChild(fila);
+};
+// Borra todas las filas del tablero
+var limpiarTablero = function () {
+  tableroIntentos.textContent = '';
 };
