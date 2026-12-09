@@ -66,6 +66,13 @@ var crearCeldaHistorial = function (texto, clase) {
   celda.textContent = texto;
   return celda;
 };
+// Devuelve el valor guardado o un guion si la partida es anterior a ese dato
+var obtenerValorOGuion = function (valor) {
+  if (valor === undefined) {
+    return '-';
+  }
+  return valor;
+};
 // Crea la fila de la tabla que representa a una partida
 var crearFilaHistorial = function (partida) {
   var fila = document.createElement('tr');
@@ -77,9 +84,11 @@ var crearFilaHistorial = function (partida) {
   }
   fila.appendChild(crearCeldaHistorial(formatearFecha(partida.fecha), 'celda-historial'));
   fila.appendChild(crearCeldaHistorial(partida.nombre, 'celda-historial'));
+  fila.appendChild(crearCeldaHistorial(obtenerValorOGuion(partida.dificultad), 'celda-historial'));
   fila.appendChild(crearCeldaHistorial(textoResultado, claseResultado));
   fila.appendChild(crearCeldaHistorial(partida.intentos, 'celda-historial'));
   fila.appendChild(crearCeldaHistorial(formatearTiempo(partida.duracion), 'celda-historial'));
+  fila.appendChild(crearCeldaHistorial(obtenerValorOGuion(partida.puntaje), 'celda-historial'));
   return fila;
 };
 // Genera la tabla del historial con el orden elegido

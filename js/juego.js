@@ -5,6 +5,18 @@ var caracteresMinimosBusqueda = 2;
 var desenfoqueMaximo = 8;
 var intentosParaCualidades = [1, 3, 5, 7];
 var dificultad = 'facil';
+var puntosBase = {
+  facil: 60,
+  medio: 80,
+  dificil: 100
+};
+var puntosPorIntentoExtra = 10;
+var puntajeMinimo = 10;
+var nombresDificultad = {
+  facil: 'Fácil',
+  medio: 'Medio',
+  dificil: 'Difícil'
+};
 var nombreUsuario = '';
 var jugadorSecreto = null;
 var intentosRealizados = [];
@@ -191,27 +203,50 @@ var describirIntentos = function (cantidad) {
   }
   return cantidad + ' intentos';
 };
+// Devuelve los puntos extra segun el tiempo que se tardo en ganar
+var calcularBonusTiempo = function (segundos) {
+  if (segundos < 60) {
+    return 20;
+  }
+  if (segundos < 120) {
+    return 10;
+  }
+  return 0;
+};
+// Calcula el puntaje de la partida segun la dificultad, los intentos y el tiempo
+var calcularPuntaje = function (gano, intentos, segundos, nivel) {
+  var puntaje;
+  if (!gano) {
+    return 0;
+  }
+  puntaje = puntosBase[nivel] - (intentos - 1) * puntosPorIntentoExtra + calcularBonusTiempo(segundos);
+  return Math.max(puntaje, puntajeMinimo);
+};
 // Finaliza la partida y muestra el mensaje de victoria o de derrota
 var terminarPartida = function (gano) {
   var mensaje;
+  var puntaje;
   actualizarTemporizador();
   detenerTemporizador();
   partidaTerminada = true;
   habilitarBuscador(false);
   actualizarPistas(true);
+  puntaje = calcularPuntaje(gano, intentosRealizados.length, segundosTranscurridos, dificultad);
   guardarPartida({
     nombre: nombreUsuario,
     gano: gano,
     intentos: intentosRealizados.length,
     fecha: Date.now(),
-    duracion: segundosTranscurridos
+    duracion: segundosTranscurridos,
+    dificultad: nombresDificultad[dificultad],
+    puntaje: puntaje
   });
   if (gano) {
-    mensaje = nombreUsuario + ', adivinaste a ' + jugadorSecreto.name + ' en ' + describirIntentos(intentosRealizados.length) + ' y ' + formatearTiempo(segundosTranscurridos) + ' de juego.';
+    mensaje = nombreUsuario + ', adivinaste a ' + jugadorSecreto.name + ' en ' + describirIntentos(intentosRealizados.length) + ' y ' + formatearTiempo(segundosTranscurridos) + ' de juego. Puntaje: ' + puntaje + ' puntos.';
     mostrarModal('¡Ganaste!', mensaje, jugadorSecreto.photo);
     reproducirSonido('victoria');
   } else {
-    mensaje = 'Se terminaron los intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + ').';
+    mensaje = 'Se terminaron los intentos. El jugador secreto era ' + jugadorSecreto.name + ' (' + jugadorSecreto.club + ', ' + jugadorSecreto.nationality + '). Puntaje: 0 puntos.';
     mostrarModal('Perdiste', mensaje, jugadorSecreto.photo);
     reproducirSonido('derrota');
   }
