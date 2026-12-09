@@ -303,6 +303,26 @@ body {
 .modal-mensaje {
   color: var(--color-texto-suave);
 }
+.seccion-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 36rem;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-superficie);
+  box-shadow: 0 0.25rem 1rem var(--color-sombra);
+}
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+.campo-mensaje {
+  resize: vertical;
+}
 .formulario-intento .etiqueta {
   width: 100%;
 }
@@ -348,6 +368,9 @@ body {
     padding: 1rem;
   }
   .seccion-inicio {
+    padding: 1.5rem 1rem;
+  }
+  .seccion-contacto {
     padding: 1.5rem 1rem;
   }
   .panel-informacion {

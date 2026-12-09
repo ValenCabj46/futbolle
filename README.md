@@ -25,10 +25,12 @@ futbolle/
 │   └── jugador-desconocido.svg
 ├── js/
 │   ├── api.js
+│   ├── contacto.js
 │   ├── eventos.js
 │   ├── interfaz.js
 │   └── juego.js
 ├── .gitignore
+├── contacto.html
 ├── index.html
 └── README.md
 ```

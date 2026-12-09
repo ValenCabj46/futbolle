@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto de Futbolle.">
+    <title>Contacto - Futbolle</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/estilos.css">
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1 class="logo">Futbolle</h1>
+      <nav class="navegacion">
+        <a class="enlace-navegacion" href="index.html">Juego</a>
+        <a class="enlace-navegacion" href="contacto.html">Contacto</a>
+        <a class="enlace-navegacion" href="https://github.com/ValenCabj46/futbolle" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+    <main class="contenido">
+      <section class="seccion-contacto">
+        <h2 class="titulo-seccion">Contacto</h2>
+        <p class="texto-instrucciones">¿Tenés alguna consulta o sugerencia sobre el juego? Escribinos.</p>
+        <form id="formulario-contacto" class="formulario-contacto">
+          <label class="etiqueta" for="input-nombre-contacto">Nombre</label>
+          <input id="input-nombre-contacto" class="campo-texto" type="text" autocomplete="name">
+          <p id="error-nombre-contacto" class="texto-error oculto">El nombre solo puede tener letras, números y espacios.</p>
+          <label class="etiqueta" for="input-email-contacto">Email</label>
+          <input id="input-email-contacto" class="campo-texto" type="text" autocomplete="email">
+          <p id="error-email-contacto" class="texto-error oculto">Ingresá un email válido, por ejemplo nombre@correo.com.</p>
+          <label class="etiqueta" for="input-mensaje-contacto">Mensaje</label>
+          <textarea id="input-mensaje-contacto" class="campo-texto campo-mensaje" rows="5"></textarea>
+          <p id="error-mensaje-contacto" class="texto-error oculto">El mensaje debe tener más de 5 caracteres.</p>
+          <button class="boton boton-principal" type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+    <footer class="pie">
+      <p class="texto-pie">Proyecto final - Desarrollo y Arquitecturas Web - UAI 2026</p>
+    </footer>
+    <script src="js/contacto.js"></script>
+  </body>
+</html>
